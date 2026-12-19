@@ -7,6 +7,7 @@ import { Nav } from "@/components/Nav";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { WorkThumb } from "@/components/WorkThumb";
 import { site } from "@/lib/site";
+import { caseStudyJsonLd, JsonLd } from "@/lib/seo";
 import { getCaseStudy, work } from "@/lib/work";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,7 +18,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cs = getCaseStudy((await params).slug);
-  return cs ? { title: cs.title, description: cs.tagline } : {};
+  if (!cs) return {};
+  const path = `/work/${cs.slug}`;
+  return {
+    title: cs.title,
+    description: cs.tagline,
+    keywords: [cs.service, cs.short, ...cs.stack],
+    alternates: { canonical: path },
+    openGraph: { title: cs.title, description: cs.tagline, url: path, type: "article", siteName: site.name },
+    twitter: { card: "summary_large_image", title: cs.title, description: cs.tagline },
+  };
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -174,6 +184,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </main>
       <Footer />
       <WhatsAppButton />
+      <JsonLd data={caseStudyJsonLd(cs)} />
     </>
   );
 }

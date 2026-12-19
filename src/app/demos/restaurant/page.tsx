@@ -3,6 +3,7 @@ import { DemoShell } from "@/components/DemoShell";
 import { RestaurantDemo } from "./RestaurantDemo";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/demos/restaurant" },
   title: "Restaurant QR ordering demo",
   description: "Interactive demo: guests scan a table QR, order and pay by UPI, and the kitchen screen updates live.",
 };

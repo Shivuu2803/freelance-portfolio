@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
@@ -9,7 +10,10 @@ import { Nav } from "@/components/Nav";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { WorkThumb } from "@/components/WorkThumb";
 import { faqs, processSteps, services, site, stack, trackRecord, whatsappLink } from "@/lib/site";
+import { homeJsonLd, JsonLd } from "@/lib/seo";
 import { work } from "@/lib/work";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -26,6 +30,7 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <JsonLd data={homeJsonLd()} />
     </>
   );
 }

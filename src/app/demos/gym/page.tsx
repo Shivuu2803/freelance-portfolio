@@ -3,6 +3,7 @@ import { DemoShell } from "@/components/DemoShell";
 import { GymDemo } from "./GymDemo";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/demos/gym" },
   title: "Gym membership manager demo",
   description: "Interactive demo: track renewals, send WhatsApp reminders, renew by UPI or cash and check members in.",
 };

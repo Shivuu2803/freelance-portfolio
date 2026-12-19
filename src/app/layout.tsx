@@ -2,36 +2,48 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion";
+import { Analytics } from "@vercel/analytics/next";
+import { keywords, seoDescription, seoTitle } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
-const description =
-  "Freelance software engineer for startups and small businesses — websites, booking systems, web apps and payment & WhatsApp integrations. Built to stay up.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.role}`,
+    default: seoTitle,
     template: `%s · ${site.name}`,
   },
-  description,
+  description: seoDescription,
+  keywords,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
-    title: `${site.name} — ${site.role}`,
-    description,
+    title: seoTitle,
+    description: seoDescription,
     url: site.url,
     siteName: site.name,
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
+    alternateLocale: ["en_US"],
   },
-  twitter: { card: "summary_large_image", title: `${site.name} — ${site.role}`, description },
+  twitter: { card: "summary_large_image", title: seoTitle, description: seoDescription },
+  // Google Search Console "HTML tag" verification code (only the content="..." value).
+  ...(site.googleVerification ? { verification: { google: site.googleVerification } } : {}),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         {/* Apply the saved or system theme before first paint to avoid a flash of the wrong theme. */}
         <script
@@ -42,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable} font-sans antialiased`}>
         <MotionProvider>{children}</MotionProvider>
+        <Analytics />
       </body>
     </html>
   );
