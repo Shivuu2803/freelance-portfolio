@@ -13,7 +13,7 @@ export const site = {
   // International format without "+"; NEXT_PUBLIC_WHATSAPP_NUMBER can override it.
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917906676220",
   // Google Search Console → Add property → URL prefix → "HTML tag": paste only the content="..." value here.
-  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
+  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "g7sqjVxm2X1sYy-3ALb30Md-Jd92h15l1KPoFa3ifTI",
   links: {
     linkedin: "https://www.linkedin.com/in/shivanshmishra02/",
     github: "https://github.com/Shivuu2803",
