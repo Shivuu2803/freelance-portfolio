@@ -27,8 +27,9 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-card">
       <div aria-hidden="true" className="bg-glow absolute -bottom-40 left-1/2 size-[520px] -translate-x-1/2 rounded-full opacity-60 blur-[120px]" />
 
-      <div className="container-x relative pb-24 pt-16">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.6fr_0.8fr_0.8fr_0.8fr]">
+      {/* Extra bottom padding on mobile so the floating WhatsApp button never covers footer content. */}
+      <div className="container-x relative pb-28 pt-14 sm:pb-24 sm:pt-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.5fr_0.7fr_0.7fr_1fr]">
           <div className="col-span-2 max-w-sm sm:col-span-3 lg:col-span-1">
             <Logo />
             <p className="mt-4 leading-relaxed text-muted">
@@ -54,16 +55,6 @@ export function Footer() {
             ))}
           </FooterColumn>
 
-          <FooterColumn title="Live demos" note="Fictional clients, sample data.">
-            {demos.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="transition hover:text-ink">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </FooterColumn>
-
           <FooterColumn title="Connect">
             {connect.map((l) => (
               <li key={l.label}>
@@ -78,13 +69,31 @@ export function Footer() {
               </li>
             ))}
           </FooterColumn>
+
+          {/* Full-width row on mobile: the demo names are long and wrap badly in a half-width column. */}
+          <FooterColumn
+            title="Live demos"
+            note="Fictional clients, sample data."
+            className="col-span-2 sm:col-span-1"
+          >
+            {demos.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="transition hover:text-ink">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </FooterColumn>
         </div>
 
-        <div className="mt-14 flex flex-col-reverse gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-muted">
-            © {new Date().getFullYear()} <span className="font-medium text-ink">{site.name}</span> · {site.location}
+        <div className="mt-12 flex flex-col items-start gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm leading-relaxed text-muted">
+            © {new Date().getFullYear()} <span className="font-medium text-ink">{site.name}</span>
+            <span className="hidden sm:inline"> · </span>
+            <br className="sm:hidden" />
+            {site.location}
           </p>
-          <a href="#" className="btn-ghost group self-start py-2 text-xs sm:self-auto">
+          <a href="#" className="btn-ghost group py-2 text-xs">
             Back to top
             <Icon name="arrow" className="size-3.5 -rotate-90 transition group-hover:-translate-y-0.5" />
           </a>
@@ -94,9 +103,19 @@ export function Footer() {
   );
 }
 
-function FooterColumn({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
+function FooterColumn({
+  title,
+  note,
+  className = "",
+  children,
+}: {
+  title: string;
+  note?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div>
+    <div className={className}>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink">{title}</p>
       <ul className="mt-4 space-y-3 text-sm text-muted">{children}</ul>
       {note && <p className="mt-4 text-xs text-muted/80">{note}</p>}

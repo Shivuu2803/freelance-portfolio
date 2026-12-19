@@ -4,7 +4,7 @@ export const site = {
   name: "Shivansh Mishra",
   role: "Freelance Software Engineer",
   // `||` rather than `??`: an empty value in .env (e.g. `NEXT_PUBLIC_BOOKING_URL=`) must also use the fallback.
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://shivansh-freelance.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://freelance-portfolio-tau-nine.vercel.app",
   email: "shivanshmishra2606@gmail.com",
   location: "India · works with clients worldwide",
   availability: "Currently taking on new projects",

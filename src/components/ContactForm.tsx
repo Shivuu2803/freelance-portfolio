@@ -9,7 +9,8 @@ type Status = "idle" | "sending" | "sent" | "error";
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const { budgets } = useMarket();
-  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+  // Web3Forms keys are public by design (free plan only accepts browser submissions).
+  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "3d75a066-8318-4916-a921-214ede922dc6";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
