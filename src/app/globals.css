@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* `dark:` utilities follow the data-theme attribute set on <html>, not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Theme tokens. Components use these via Tailwind (bg-paper, text-ink, ...), so both themes stay in sync. */
+:root,
+[data-theme="light"] {
+  --paper: #faf8f4;
+  --card: #ffffff;
+  --ink: #16181d;
+  --muted: #5b6070;
+  --line: #e7e3da;
+  --accent: #0f766e;
+  --accent-soft: #e3f2ef;
+  --on-accent: #ffffff;
+  --warm-soft: #fdf3dc;
+  --grid-line: rgb(22 24 29 / 0.06);
+  --glass-bg: rgb(255 255 255 / 0.7);
+  --glass-border: rgb(22 24 29 / 0.08);
+  --glass-shadow: 0 20px 50px -24px rgb(22 24 29 / 0.25);
+  --gradient-text: linear-gradient(100deg, #0f766e 0%, #0d9488 45%, #14b8a6 100%);
+  --glow: rgb(20 184 166 / 0.14);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #0b0d10;
+  --card: #13161b;
+  --ink: #eef0f3;
+  --muted: #9aa1ad;
+  --line: #252a31;
+  --accent: #2dd4bf;
+  --accent-soft: rgb(45 212 191 / 0.12);
+  --on-accent: #0b0d10;
+  --warm-soft: rgb(245 158 11 / 0.14);
+  --grid-line: rgb(255 255 255 / 0.05);
+  --glass-bg: rgb(19 22 27 / 0.6);
+  --glass-border: rgb(255 255 255 / 0.1);
+  --glass-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.6);
+  --gradient-text: linear-gradient(100deg, #5eead4 0%, #2dd4bf 40%, #a7f3d0 100%);
+  --glow: rgb(45 212 191 / 0.16);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-warm-soft: var(--warm-soft);
+  --color-warm: #f59e0b;
+  --color-danger: #dc2626;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility eyebrow {
+  @apply font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+}
+@utility btn-primary {
+  @apply btn bg-ink text-paper hover:bg-accent hover:text-on-accent;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-card text-ink hover:border-ink;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-card;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-card px-4 py-3 text-sm outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Effects ---------- */
+
+@utility glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--glass-shadow);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 80%);
+}
+
+@utility text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-glow {
+  background: var(--glow);
+}
+
+/* Cursor-following highlight on cards (see <Spotlight>). */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent 45%
+  );
+}
+.spotlight:hover::before {
+  opacity: 1;
 }
